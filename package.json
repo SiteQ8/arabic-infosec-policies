@@ -1,7 +1,7 @@
 {
   "name": "arabic-infosec-policies",
   "version": "2.0.0",
-  "description": "أكبر مجموعة مفتوحة المصدر من سياسات أمن المعلومات باللغة العربية — Arabic Information Security Policies",
+  "description": "سياسات أمن المعلومات بالعربية، مع قوالبها وأمثلتها | Information security policies in Arabic, with templates and examples",
   "main": "src/index.js",
   "bin": {
     "arabic-infosec": "src/cli.js"
@@ -35,7 +35,7 @@
     "أمن-المعلومات",
     "سياسات-أمنية"
   ],
-  "author": "AlEnezi (SiteQ8) <site@hotmail.com>",
+  "author": "Ali AlEnezi (SiteQ8) <site@hotmail.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -47,6 +47,7 @@
   "homepage": "https://siteq8.github.io/arabic-infosec-policies",
   "files": [
     "src/",
+    "data/",
     "policies/",
     "templates/",
     "examples/",

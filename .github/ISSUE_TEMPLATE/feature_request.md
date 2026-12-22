@@ -1,20 +1,15 @@
 ---
-name: Feature request
-about: Suggest an idea for this project
+name: تصحيح أو اقتراح | Correction or suggestion
+about: خطأ في نص، أو ضابط ناقص، أو وثيقة تقترحها | A mistake, a missing control, or a document you suggest
 title: ''
 labels: ''
 assignees: ''
-
 ---
 
-**Is your feature request related to a problem? Please describe.**
-A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]
+## الوثيقة والقسم | Document and section
 
-**Describe the solution you'd like**
-A clear and concise description of what you want to happen.
+## النص الحالي | Current text
 
-**Describe alternatives you've considered**
-A clear and concise description of any alternative solutions or features you've considered.
+## ما تقترحه | What you suggest
 
-**Additional context**
-Add any other context or screenshots about the feature request here.
+## المرجع إن وجد | Reference, if any
