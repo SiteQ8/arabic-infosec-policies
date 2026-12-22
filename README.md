@@ -112,7 +112,7 @@ npm test                       # the texts, the map and the functions
 
 Arabic InfoSec Policies is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When a policy changes here, or a standard is reissued, the controls are counted again and the book's tables of frameworks are checked against the new count. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The controls in the compliance map are counted again with every change to a policy and every new edition of a standard, and the book’s tables of frameworks are corrected from that count. It adds:
 
 - The full Arabic text of a general security policy and an access control policy (chapter 4, Laws, Regulations, and Standards)
 - What the four policies cover in ISO 27001, and what they leave out (chapter 4, Laws, Regulations, and Standards)
@@ -135,7 +135,7 @@ The [About page](https://siteq8.github.io/arabic-infosec-policies/about/en/) sho
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-حين تعدل سياسة هنا أو يصدر معيار جديد يعاد عد الضوابط في الخريطة، ثم تراجع عليها جداول الكتاب التي تربط الفصول بالأطر.
+يعاد عد الضوابط في خريطة الامتثال مع كل تعديل في السياسات وكل نسخة جديدة من معيار، ومن هذا العد تصحح جداول الكتاب التي تربط الفصول بالأطر.
 
 - النص العربي الكامل للسياسة الشاملة وسياسة التحكم في الوصول (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
 - ما تغطيه السياسات الأربع من ضوابط ISO 27001 وما ينقصها (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
