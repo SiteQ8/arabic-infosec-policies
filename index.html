@@ -59,8 +59,8 @@ code, pre { font-family: var(--mono); font-size: .9em; }
 .links a:hover, .links button:hover { color: var(--green); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
 
 .intro { background: var(--green); color: var(--on-green); }
-.intro .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; padding-block: 48px; }
-.intro h1 { font-size: clamp(1.875rem, 1.2rem + 2.3vw, 2.75rem); line-height: 1.5; }
+.intro .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; padding-block: 48px; }
+.intro h1 { font-size: clamp(1.875rem, 1.2rem + 1.9vw, 2.5rem); line-height: 1.5; }
 .intro p { margin-top: 8px; color: var(--on-green-soft); max-width: 34em; }
 .find label { display: block; margin-bottom: 8px; font-weight: 600; }
 .find input { width: 100%; min-height: 52px; padding: 8px 16px; border: 1px solid var(--deep); border-radius: 6px; background: var(--sheet); color: var(--ink); }
@@ -153,6 +153,21 @@ td:first-child, th:first-child { min-width: 6em; }
   .std meter { grid-column: 1 / -1; grid-row: 2; }
   .two { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 640px) {
+  .rows, .rows tbody, .rows tr, .rows td { display: block; }
+  .rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rows tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .rows td { min-width: 0; padding: 0; border: 0; }
+  .rows td:first-child { font-weight: 600; }
+  .rows td + td { margin-top: 4px; }
+  .rows td:empty { display: none; }
+  .rows td[data-h]::before { content: attr(data-h) ': '; color: var(--soft); }
+  .rows.num tr { display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: 4px 8px; }
+  .rows.num td { grid-column: 2; margin: 0; }
+  .rows.num td:first-child { grid-area: 1 / 1; color: var(--soft); font-weight: 400; }
+  .rows.num td:nth-child(2):has(+ td:not(:empty)) { font-weight: 600; }
+  .rows.num td[data-h]::before { content: none; }
+}
 @media (max-width: 560px) {
   .links { gap: 0 12px; }
   .links a, .links button { font-size: .875rem; }
@@ -234,7 +249,7 @@ td:first-child, th:first-child { min-width: 6em; }
 <footer class="foot">
   <div class="wrap">
     <p>نماذج أعدها علي العنزي برخصة MIT، فراجعها مع المختص القانوني في مؤسستك قبل اعتمادها.</p>
-    <p><a href="https://github.com/SiteQ8/arabic-infosec-policies/issues">بلغ عن خطأ في وثيقة</a></p>
+    <p><a href="https://github.com/SiteQ8/arabic-infosec-policies/issues">أبلغ عن خطأ في وثيقة</a></p>
   </div>
 </footer>
 
@@ -301,8 +316,11 @@ function render(md, doc) {
     } else if (l.startsWith('|')) {
       const rows = [];
       for (; i < lines.length && lines[i].startsWith('|'); i++) rows.push(lines[i]);
-      const [head, , ...body] = rows;
-      out.push(`<div class="scroll"><table><thead><tr>${cells(head).map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${body.map((r) => `<tr>${cells(r).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      const [head, body] = [cells(rows[0]), rows.slice(2).map(cells)];
+      // on a phone a wide table becomes a list, and each cell carries the name of its column; blank forms stay as they are
+      const list = head.length > 2 && body.some((r) => r.slice(1).some(Boolean));
+      const cell = (c, k) => `<td${list && k ? ` data-h="${head[k]}"` : ''}>${c}</td>`;
+      out.push(`<div class="scroll"><table${list ? ` class="rows${head[0] === 'الرقم' ? ' num' : ''}"` : ''}><thead><tr>${head.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${body.map((r) => `<tr>${r.map(cell).join('')}</tr>`).join('')}</tbody></table></div>`);
     } else if (/^(- |\d+\. )/.test(l)) {
       const tag = l.startsWith('- ') ? 'ul' : 'ol';
       const own = tag === 'ul' ? /^- / : /^\d+\. /;
@@ -330,10 +348,10 @@ async function read(id, part) {
   const doc = DOCS.find((d) => d.id === id) || DOCS[0];
   if (doc.id !== now) {
     let md;
-    try { md = await load(doc); } catch { $('text').innerHTML = `<p>تعذر فتح الوثيقة، وهي في <a href="${REPO + doc.file}">GitHub</a>.</p>`; return; }
+    try { md = await load(doc); } catch { $('text').innerHTML = `<p>تعذر فتح الوثيقة، وهي على <a href="${REPO + doc.file}">GitHub</a>.</p>`; return; }
     now = doc.id;
     $('text').innerHTML = render(md, doc);
-    $('bar').innerHTML = `<a href="${doc.file}" download>نزل الملف</a><a href="${REPO + doc.file}">النص في GitHub</a>`;
+    $('bar').innerHTML = `<a href="${doc.file}" download>تنزيل الملف</a><a href="${REPO + doc.file}">النص على GitHub</a>`;
     index(md, doc);
     if (innerWidth <= 900) $('index').open = false;
   }
@@ -370,7 +388,7 @@ async function search() {
       const head = (block.match(/^#{1,3} (.+)$/m) || [])[1] || doc.name;
       const key = (head.match(/^([\d.]+?)\.? /) || [])[1];
       const line = block.split('\n').slice(1).find((l) => words.some((w) => plain(l).includes(w))) || '';
-      hits.push({ doc, head, to: key ? `${doc.id}-${key}` : doc.id, line: line.replace(/[*`#>|]/g, ' ').replace(/^\s*(-|\d+\.)\s*(\[ \])?/, '').replace(/\s+/g, ' ').trim().slice(0, 180) });
+      hits.push({ doc, head, to: key ? `${doc.id}-${key}` : doc.id, line: line.replace(/^\||\|\s*$/g, '').replace(/\s*\|\s*/g, '، ').replace(/[*`]/g, '').replace(/[#>]/g, ' ').replace(/^\s*(-|\d+\.)\s*(\[ \])?/, '').replace(/\s+/g, ' ').trim().slice(0, 180) });
     }
   }
   const lit = (s) => s.split(/(\s+)/).map((w) => (words.some((x) => plain(w).includes(x)) ? `<mark>${esc(w)}</mark>` : esc(w))).join('');
@@ -402,13 +420,13 @@ fetch('data/coverage.json').then((r) => r.json()).then((all) => {
   }).join('');
   // the table of a standard is written when it is first opened
   document.querySelectorAll('.std').forEach((d) => d.addEventListener('toggle', () => { d.insertAdjacentHTML('beforeend', table(all[d.dataset.i])); }, { once: true }));
-}).catch(() => { $('stds').innerHTML = `<p>تعذر تحميل الخريطة، وهي في <a href="${REPO}docs/compliance_mapping.md">GitHub</a>.</p>`; });
+}).catch(() => { $('stds').innerHTML = `<p>تعذر تحميل الخريطة، وهي على <a href="${REPO}docs/compliance_mapping.md">GitHub</a>.</p>`; });
 function table(s) {
   const there = s.items.filter((i) => i.in), not = s.items.filter((i) => !i.in);
   const where = (i) => i.in.map((x) => { const [id, n] = x.split(' '); return `<a href="#${id}-${n}">${SHORT[id]} ${n}</a>`; }).join('<br>');
   const number = (i) => (/\d|\./.test(i.id) ? ` <span dir="ltr">${esc(i.id)}</span>` : '');
   return `<div class="in">${not.length ? `<p><b>ما لا تغطيه السياسات</b>: ${not.map((i) => esc(i.title)).join('، ')}</p>` : ''}
-    <div class="scroll"><table><thead><tr><th scope="col">الضابط</th><th scope="col">موضعه</th></tr></thead><tbody>${there.map((i) => `<tr><td>${esc(i.title)}${number(i)}</td><td>${where(i)}</td></tr>`).join('')}</tbody></table></div></div>`;
+    <div class="scroll"><table class="rows"><thead><tr><th scope="col">الضابط</th><th scope="col">موضعه</th></tr></thead><tbody>${there.map((i) => `<tr><td>${esc(i.title)}${number(i)}</td><td>${where(i)}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
 
 if (innerWidth <= 900) $('index').open = false;
