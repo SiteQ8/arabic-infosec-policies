@@ -1,21 +1,26 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
-    <img src="about/logo.svg" height="84" alt="Arabic InfoSec Policies">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="about/mark.svg" width="36" height="36" alt="" align="center"> سياسات أمن المعلومات بالعربية
 
-# سياسات أمن المعلومات بالعربية
+<!-- film -->
+![Ten seconds of the reading page: a search for the time to start, then the first row of the bank’s table beside the first row of the hospital’s](about/flow.gif)
+
+Four information security policies in Arabic, ready to adapt.
+
+**[Open it](https://siteq8.github.io/arabic-infosec-policies/)** | [How it works](https://siteq8.github.io/arabic-infosec-policies/about/en/) | [بالعربية](#بالعربية)
+<!-- /film -->
+
+The policies are written in Arabic: a general information security policy, access control, AI governance and zero trust, each of them a thousand words or more. With them are templates, guides, and an example of how a bank, a hospital and a government body each adapt the same text. A command line tool writes the four in the name of your organization.
 
 <div dir="rtl">
 
-أربع سياسات كاملة لأمن المعلومات كتبت بالعربية، مع قوالبها وأدلة تطبيقها وأمثلة لتخصيصها في ثلاثة قطاعات، لمن يكتب سياسات مؤسسته أو يراجعها أو يدرسها.
+## بالعربية
 
-**[اقرأ السياسات في الموقع](https://siteq8.github.io/arabic-infosec-policies/)**
+<!-- film-ar -->
+أربع سياسات لأمن المعلومات بالعربية جاهزة للتعديل.
 
-<img src="about/shot-ar.webp" width="100%" alt="صفحة القراءة، وفيها قائمة الوثائق والسياسة الشاملة">
+**[افتحها](https://siteq8.github.io/arabic-infosec-policies/)** | [شرحها](https://siteq8.github.io/arabic-infosec-policies/about/)
+<!-- /film-ar -->
+
+مع السياسات قوالبها وأدلة تطبيقها، وثلاثة أمثلة تبين كيف يعدل البنك والمستشفى والوزارة النص نفسه ليناسب عملهم.
 
 ## الوثائق
 
@@ -26,7 +31,7 @@
 | [سياسة حوكمة الذكاء الاصطناعي](policies/ai_governance_policy.md) | 13 | المبادئ، ودورة حياة النموذج وأمنه، والمخاطر، واللجنة والأدوار، والحوادث |
 | [سياسة انعدام الثقة](policies/zero_trust_policy.md) | 12 | الهوية، والأجهزة، والشبكة، والبيانات والتطبيقات، والمراقبة، ومراحل التنفيذ |
 
-| للتطبيق | |
+| للتطبيق | الوثائق |
 |---|---|
 | الأدلة | [تطبيق السياسات](docs/implementation_guide.md)، و[تخصيصها](docs/customization_guide.md)، و[خريطة الامتثال](docs/compliance_mapping.md) |
 | القوالب | [قالب سياسة](templates/policy_template.md)، و[قائمة تحقق فيها 81 بندا](templates/compliance_checklist.md)، و[سجل مخاطر بصيغة Excel](templates/risk_assessment_template.xlsx) |
@@ -106,43 +111,25 @@ npm test                       # the texts, the map and the functions
 </div>
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-Arabic InfoSec Policies is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+The general policy and the access control policy are used in the chapter on laws and standards of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), the zero trust policy in the chapter of that name, and the AI policy in the one on emerging technologies. The book’s tables of standards are corrected from the coverage map in this repository.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The controls in the compliance map are counted again with every change to a policy and every new edition of a standard, and the book’s tables of frameworks are corrected from that count. It adds:
-
-- The full Arabic text of a general security policy and an access control policy (chapter 4, Laws, Regulations, and Standards)
-- What the four policies cover in ISO 27001, and what they leave out (chapter 4, Laws, Regulations, and Standards)
-- A zero trust policy applied in three phases (chapter 12, Zero Trust Architecture)
-- An AI governance policy that runs from planning to operation (chapter 22, Emerging Technologies)
-
-The [About page](https://siteq8.github.io/arabic-infosec-policies/about/en/) shows where each of these lands in the book.
+Arabic InfoSec Policies is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## في كتابي
 
-<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-أربع سياسات كاملة لأمن المعلومات بالعربية مع قوالبها وأدلتها، وأمثلة لتخصيصها في المصرف والمستشفى والجهة الحكومية.
+في فصل الحوكمة من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/) نصوص من السياسة الشاملة وسياسة التحكم في الوصول، وسياسة انعدام الثقة في فصل المعمارية الأمنية، وسياسة حوكمة الذكاء الاصطناعي في فصله، ومن خريطة الامتثال هنا تصحح جداول الكتاب التي تربط الفصول بالمعايير.
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
-
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
-
-يعاد عد الضوابط في خريطة الامتثال مع كل تعديل في السياسات وكل نسخة جديدة من معيار، ومن هذا العد تصحح جداول الكتاب التي تربط الفصول بالأطر.
-
-- النص العربي الكامل للسياسة الشاملة وسياسة التحكم في الوصول (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- ما تغطيه السياسات الأربع من ضوابط ISO 27001 وما ينقصها (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- سياسة لانعدام الثقة تطبق على ثلاث مراحل (الفصل 13، المعمارية الأمنية)
-- سياسة لحوكمة الذكاء الاصطناعي من التخطيط إلى التشغيل (الفصل 18، الذكاء الاصطناعي وأمن المعلومات)
-
-في [صفحة عن الأداة](https://siteq8.github.io/arabic-infosec-policies/about/) موضع كل إضافة من فصول الكتاب.
+سياسات أمن المعلومات بالعربية من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 
