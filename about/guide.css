@@ -4,6 +4,7 @@
 @font-face { font-family: 'Guide'; font-weight: 700; font-display: swap; src: url('fonts/noto-naskh-arabic-arabic-700-normal.woff2') format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
 @font-face { font-family: 'Guide'; font-weight: 400; font-display: swap; src: url('fonts/newsreader-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
 @font-face { font-family: 'Guide'; font-weight: 600; font-display: swap; src: url('fonts/newsreader-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Guide'; font-weight: 700; font-display: swap; src: url('fonts/newsreader-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
 .sq {
   --bg: #ffffff;
   --edge: #b7c5cf;
